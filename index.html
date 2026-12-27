@@ -24,22 +24,32 @@
 @font-face { font-family: "Istok Web"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/istok-web-bold.woff2") format("woff2"); }
 @font-face { font-family: "Istok Web"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/istok-web-italic.woff2") format("woff2"); }
 *, ::before, ::after { box-sizing: border-box; }
+:root { color-scheme: light; --bg: #fff; --text: #111; --link: #1b3f9c; --rule: #bbb; --muted: #555; }
+@media screen {
+  :root[data-theme="dark"] { color-scheme: dark; --bg: #16181b; --text: #dfe1e4; --link: #9db8f5; --rule: #44484e; --muted: #a0a5ac; }
+}
 body {
-  max-width: 72rem; margin: 0 auto; padding: clamp(1.5rem, 7vh, 4.5rem) 1.25rem 4rem;
-  background: #fff; color: #111; font: 1.0625rem/1.5 "Istok Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  position: relative; max-width: 72rem; margin: 0 auto; padding: clamp(1.5rem, 7vh, 4.5rem) 1.25rem 4rem;
+  background: var(--bg); color: var(--text); font: 1.0625rem/1.5 "Istok Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
   overflow-wrap: break-word; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
 h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; margin-bottom: .5rem; }
-a { color: #1b3f9c; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+a { color: var(--link); text-underline-offset: .16em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid #1b3f9c; outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 header { display: flex; align-items: center; gap: 1.75rem; }
 header div { min-width: 0; }
 header img { flex: none; width: 10.5rem; height: auto; }
 .links { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-top: .5rem; }
+
+/* Small light/dark switch in the top right corner. */
+.theme { position: absolute; top: .75rem; right: 1rem; width: 1.5rem; height: 1.5rem; padding: 5px; border: 0; background: none; color: var(--muted); opacity: .7; cursor: pointer; }
+.theme:hover, .theme:focus-visible { opacity: 1; }
+.theme svg { display: block; width: 100%; height: 100%; }
+@media print { .theme { display: none; } }
 
 section { margin-top: 2.25rem; }
 h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.01em; margin-bottom: .4rem; }
@@ -53,9 +63,9 @@ h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.01em; margin-bottom
 .timeline { margin-top: .7rem; }
 .timeline li { position: relative; padding: 0 0 1.4rem 1.75rem; }
 .timeline li:last-child { padding-bottom: 0; }
-.timeline li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 5px; width: 16px; height: 16px; border: 2px solid #111; border-radius: 50%; background: #111; }
-.timeline li.current::before { background: #fff; }
-.timeline li:not(:last-child)::after, .program > div::after, .program ol li:last-child::after { content: ""; position: absolute; left: 7px; top: 13px; bottom: -13px; width: 2px; background: #111; }
+.timeline li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 5px; width: 16px; height: 16px; border: 2px solid var(--text); border-radius: 50%; background: var(--text); }
+.timeline li.current::before { background: var(--bg); }
+.timeline li:not(:last-child)::after, .program > div::after, .program ol li:last-child::after { content: ""; position: absolute; left: 7px; top: 13px; bottom: -13px; width: 2px; background: var(--text); }
 .timeline h3 { font-size: inherit; line-height: inherit; margin: 0; }
 .timeline h3 span { font-weight: 400; }
 .timeline ol li { padding: 0 0 .35rem 1.4rem; }
@@ -67,18 +77,22 @@ h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.01em; margin-bottom
 .program > div { position: relative; margin-left: -1.75rem; padding-left: 1.75rem; }
 .program > div::after, .program ol li:last-child::after { bottom: 0; }
 .program ol { position: relative; padding-top: 20px; }
-.program ol::before, .program ol::after { content: ""; position: absolute; left: -21px; width: 28px; height: 28px; }
-.program ol::before { top: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M1 0C1 15 27 13 27 28'/%3E%3C/svg%3E"); }
-.program ol::after { top: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M27 0C27 15 1 13 1 28'/%3E%3C/svg%3E"); }
+.program ol::before, .program ol::after { content: ""; position: absolute; left: -21px; width: 28px; height: 28px; background: var(--text); }
+.program ol::before { top: 0; -webkit-mask: var(--bend); mask: var(--bend); --bend: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M1 0C1 15 27 13 27 28'/%3E%3C/svg%3E"); }
+.program ol::after { top: 100%; -webkit-mask: var(--bend); mask: var(--bend); --bend: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M27 0C27 15 1 13 1 28'/%3E%3C/svg%3E"); }
 
 /* Projects: a line above each, and a larger name. */
-article { margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid #bbb; }
+article { margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 article + article { margin-top: 2.5rem; }
 h3 { font-size: 1.25rem; line-height: 1.25; margin-bottom: .5rem; }
 article p + p { margin-top: .5rem; }
 .figure { display: block; margin-top: 1rem; }
 .figure img { display: block; width: 100%; height: auto; }
-.credit { margin-top: 2rem; font-size: .875rem; color: #555; }
+/* The figures have white backgrounds, so in dark mode they sit on a slightly dimmed white card. */
+@media screen {
+  [data-theme="dark"] .figure img { box-shadow: 0 0 0 .5rem #fff; filter: brightness(.9); }
+}
+.credit { margin-top: 2rem; font-size: .875rem; color: var(--muted); }
 .urls { margin-top: .6rem; font-size: .875rem; }
 .urls li + li { margin-top: .35rem; }
 
@@ -95,6 +109,31 @@ article p + p { margin-top: .5rem; }
   header img { width: 7.5rem; }
 }
 </style>
+<script>
+  // Follow the system theme unless the visitor has picked one. Runs before the page is drawn to avoid a flash.
+  (function () {
+    var root = document.documentElement, system = matchMedia('(prefers-color-scheme: dark)'), saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    function show(theme) {
+      root.dataset.theme = theme;
+      var button = document.querySelector('.theme');
+      if (button) button.setAttribute('aria-pressed', theme === 'dark');
+    }
+    function current() { return saved || (system.matches ? 'dark' : 'light'); }
+    show(current());
+    system.addEventListener('change', function () { show(current()); });
+    document.addEventListener('DOMContentLoaded', function () {
+      var button = document.querySelector('.theme');
+      button.hidden = false;
+      show(current());
+      button.addEventListener('click', function () {
+        saved = current() === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', saved); } catch (e) {}
+        show(saved);
+      });
+    });
+  })();
+</script>
 <script>
   // Google Analytics, on the live site only.
   if (location.hostname === 'kaczmarj.github.io') {
@@ -201,5 +240,6 @@ article p + p { margin-top: .5rem; }
     <p class="credit">Figures: HIPPO cropped from the paper (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>), MAKO and WSInfer from the papers (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), ChampKit from its code repository (<a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>).</p>
   </section>
 </main>
+<button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch between light and dark" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
 </body>
 </html>
